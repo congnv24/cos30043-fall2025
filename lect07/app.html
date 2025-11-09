@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <!-- css -->
+    <style>
+        h1 {
+            color: red;
+        }
+        #title {
+            color: blue;
+        }
+    </style>
+
+    <!-- js -->
+    <script src="../framework/js/vue.global.js" defer></script>
+    <script src="./CounterComponent.vue" defer></script>
+    <script src="./app.js" defer></script>
+</head>
+<body>
+
+    <div id="app">
+        <h1>Hello {{name}}</h1>
+
+        <app-counter></app-counter>
+    </div>
+
+</body>
+</html>

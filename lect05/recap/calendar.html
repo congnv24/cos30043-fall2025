@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <!-- css -->
+    
+    <!-- js -->
+    <script src="../framework/js/vue.global.js" defer></script>
+    <script src="./calendar.js" defer></script>
+</head>
+<body>
+    <div id="app">
+        <h1>Calendar</h1>
+
+        <input type="radio" v-model="view" value="week"> Week view
+        <input type="radio" v-model="view" value="month"> Month view
+
+        <select v-model="view">
+            <option value="week">Week view</option>
+            <option value="month">Month view</option>
+        </select>
+
+        <br>
+        <button @click="view='week'">Week view</button>
+        <button @click="view='month'">Month view</button>
+
+        <br>
+        <button @click="setView('week')">Week view</button>
+        <button @click="setView('month')">Month view</button>
+
+        <!-- week view -->
+         <div v-if="view == 'week'">
+            <h2>Week view</h2>
+         </div>
+        <!-- month view -->
+         <div v-if="view == 'month'">
+            <h2>Month view</h2>
+         </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <!-- css -->
+    <link rel="stylesheet" href="../framework/css/bootstrap.min.css">
+
+    <script src="../framework/js/vue.global.js" defer></script>
+    <script src="https://unpkg.com/vuejs-paginate-next@1.0.2/dist/vuejs-paginate-next.umd.js" defer></script>
+
+    <script src="paginate.js" defer></script>
+</head>
+<body>
+    <div id="app">
+        <h1>My Blog</h1>
+        
+        <p>{{message}}</p>
+        <input type="search" v-model="search" placeholder="Search title...">
+        
+        <em v-if="getItems.length == 0">No posts</em>
+        <table v-else class="table table-bordered table-hover table-striped">
+            <tr>
+                <th>Title</th>
+                <th>Body</th>
+            </tr>
+            <tr v-for="post of getItems">
+                <td>{{post.title}}</td>
+                <td>{{post.body}}</td>
+            </tr>
+        </table>
+        <div class="text-end">
+            Total: {{filteredPosts.length}} - 
+            Items per page: 
+            <select v-model="perPage">
+                <option value="">All</option>
+                <option value="5">5</option>
+                <option value="10">10</option>
+                <option value="20">20</option>
+            </select>
+        </div>
+        <paginate 
+            :page-count="pageCount"
+            v-model="currentPage"
+        >
+        </paginate>
+
+    </div>
+</body>
+</html>

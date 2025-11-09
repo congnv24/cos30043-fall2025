@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        .fade-enter-active,
+        .fade-leave-active {
+            transition: opacity 2s ease;
+        }
+
+        .fade-enter-from,
+        .fade-leave-to {
+            opacity: 0;
+        }
+    </style>
+</head>
+<body>
+    <!-- wrap code control by vue in a div -->
+    <div id="app">
+        <input type="text" v-model="name">
+        <h1>Hello {{name}}!</h1>
+        <hr>
+        <input type="text" v-model="image">
+        <img :src="image" style="max-width: 200px;" v-once>
+        <img :src="image" style="max-width: 200px;">
+
+
+        <Transition name="fade">
+            <select v-if="nonDuplicatedImages.length > 0" v-model="image">
+                <!-- <option v-for="item of images" :value="item">{{item}}</option> -->
+                <option v-for="item of nonDuplicatedImages" :value="item.value">{{item.text}}</option>
+            </select>
+            <!-- <p v-else>No images yet, use form to add.</p> -->
+        </Transition>
+
+        <input type="text" v-model="text"> 
+        <input type="text" v-model="value"> 
+        <button @click="handleAdd">Add</button>
+        
+    </div>
+
+    <!-- vue library -->
+    <!-- <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script> -->
+    <script src="vue.global.js"></script>
+
+    <!-- our app -->
+    <script src="hello-vue.js"></script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <!-- css -->
+    <link rel="stylesheet" href="../framework/css/bootstrap.min.css">
+    <!-- js -->
+    <script src="../framework/js/vue.global.js" defer></script>
+    <script src="./form.js" defer></script>
+</head>
+<body>
+    <div id="app">
+        <!-- <ul v-if="errors.length" class="alert alert-danger">
+            <li v-for="error of errors">{{error}}</li>
+        </ul> -->
+        <form @submit="handleSubmit"
+            novalidate action="https://mercury.swin.edu.au/it000000/formtest.php" method="post">
+            <div class="form-group">
+                <label for="name" class="form-label">Name</label>
+                <input class="form-control" v-model="name" 
+                    type="text" 
+                    name="name" 
+                    id="name" 
+                    required 
+                    minlength="6" 
+                    maxlength="50"
+                >
+                <span v-if="errors.name" class="text-danger">{{errors.name}}</span>    
+            </div>
+    
+            <div class="form-group">
+                <label class="form-label" for="age">Age</label>
+                <input class="form-control" v-model="age" type="number" name="age" id="age" min="18" max="60">
+                <span v-if="errors.age" class="text-danger">{{errors.age}}</span>    
+            </div>
+    
+            <input type="submit" class="btn btn-primary">
+        </form>
+    </div>
+</body>
+</html>

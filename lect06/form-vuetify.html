@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <!-- css -->
+    <!-- link to material design -->
+    <link href="https://cdn.jsdelivr.net/npm/@mdi/font@6.x/css/materialdesignicons.min.css" rel="stylesheet">
+    <!-- link to vuetify css -->
+    <link href="https://cdn.jsdelivr.net/npm/vuetify@3.5.14/dist/vuetify.min.css" rel="stylesheet">
+
+    <!-- js -->
+    <!-- vue -->
+    <script src="../framework/js/vue.global.js"  defer></script>
+    <!-- link to vuetify js  -->
+    <script src="https://cdn.jsdelivr.net/npm/vuetify@3.5.14/dist/vuetify.min.js" defer></script>
+    <script src="./form-vuetify.js" defer></script>
+</head>
+<body>
+    <div id="app">
+        <v-app>
+            <v-container>
+                <h1>Hello Vuetify!</h1>
+
+                <v-btn color="primary"><v-icon>mdi-home-account</v-icon> Click me!</v-btn>
+            
+                <v-form method="post" action="https://mercury.swin.edu.au/it000000/formtest.php">
+
+                    <v-text-field 
+                        v-model="name" 
+                        :rules="nameRules"
+                        name="name" label="Name"></v-text-field>
+
+                    <v-btn type="submit" color="primary">Submit</v-btn>
+                </v-form>
+            
+            </v-container>
+        </v-app>
+    </div>
+</body>
+</html>

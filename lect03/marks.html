@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <!-- css -->
+     <link rel="stylesheet" href="../framework/css/bootstrap.min.css">
+    
+
+    <!-- js -->
+    <script src="../framework/js/vue.global.js" defer></script>
+    <script src="marks.js" defer></script>
+</head>
+<body>
+
+    <div id="app" class="container">
+        <h1>Lookup App: Student Marks</h1>
+
+        <!-- filter options -->
+        <div class="mt-5 mb-3">
+            <label for="name">Student name:</label>
+            <input type="text" v-model="filterName">
+            <label for="subject" class="ms-5">Subject:</label>
+            <input type="radio" v-model="filterSubject" value="math"> Math
+            <input type="radio" v-model="filterSubject" value="english"> English
+        </div>
+
+        <!-- table -->
+        <table class="table table-bordered table-striped table-hover">
+            <tr>
+                <th>Student name</th>
+                <th>Subject</th>
+                <th>Mark</th>
+            </tr>
+
+            <tr v-for="item of filteredMarks">
+                <td>{{item.sName}}</td>
+                <td>{{item.subject}}</td>
+                <td>{{item.mark}}</td>
+            </tr>
+        </table>
+    </div>
+</body>
+</html>
+

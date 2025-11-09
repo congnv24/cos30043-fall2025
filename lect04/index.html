@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        img {
+            max-width: 50%;
+        }
+
+        .bounce-enter-active {
+            animation: bounce-in 0.5s;
+        }
+        .bounce-leave-active {
+            animation: bounce-in 0.5s reverse;
+        }
+        @keyframes bounce-in {
+            0% {
+                transform: scale(0);
+            }
+            50% {
+                transform: scale(1.25);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="app">
+        <input type="text" v-bind:name="name" id="" v-model.lazy="name">
+        <br>
+        Hello {{name}}!
+
+        <br>
+        <button @click="showImage=false">Hide image</button>
+        <button @click="showImage=true">Show image</button>
+        <button @click="showImage=!showImage">Toggle image</button>
+        <input type="radio" v-model="imageUrl" value="https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Cat_August_2010-4.jpg/1200px-Cat_August_2010-4.jpg"> cat
+        <input type="radio" v-model="imageUrl" value="https://cdn.britannica.com/16/234216-050-C66F8665/beagle-hound-dog.jpg"> dog
+
+        <Transition name="bounce">
+            <img v-if="showImage" :src="imageUrl" alt="">
+        </Transition>
+    </div>
+
+    <script src="../framework/vue.global.js"></script>
+    <script>
+        const app = Vue.createApp({
+            data() {
+                return {
+                    name: 'Phi',
+                    showImage: true,
+                    imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Cat_August_2010-4.jpg/1200px-Cat_August_2010-4.jpg'
+                }
+            },
+            watch: {
+              name(newValue, oldValue) {
+                alert(oldValue);
+              }  
+            }
+        });
+        app.mount('#app');
+    </script>
+</body>
+</html>

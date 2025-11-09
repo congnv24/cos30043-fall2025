@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div id="app">
+        <div :style="background">
+            <h1>Calendar App</h1>
+        
+            <button @click="view='week'">Week</button>
+            <button @click="view='month'">Month</button>
+            
+            <button @click="changeView('week')">Week</button>
+            <button @click="changeView('month')">Month</button>
+            
+            <select v-model="view" v-on:change="changeBackground()">
+                <option value="week">Week</option>
+                <option value="month">Month</option>
+            </select>
+        </div>
+
+        <!-- week view -->
+        <div v-if="view == 'week'">
+            <h2>Week view</h2>
+        </div>
+    
+        <!-- month view -->
+        <div v-else>
+            <h2>Month view</h2>
+        </div>
+    </div>
+
+    <script src="../framework/vue.global.js"></script>
+    <script src="calendar.js"></script>
+</body>
+</html>

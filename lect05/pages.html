@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <!-- css -->
+     <!-- js -->
+    <script src="../framework/js/vue.global.js" defer></script>
+    <script src="../framework/js/vue-router.global.js" defer></script>
+    <script src="./pages.js" defer></script>
+</head>
+<body>
+    <div id="app">
+        <!-- nav -->
+        <nav>
+            <router-link v-highlight="'orange'" to="/">Home</router-link> | 
+            <router-link to="/about">About</router-link> | 
+            <router-link to="/hello/Hanoi">Hello</router-link> | 
+        </nav>
+        
+        <!-- view -->
+        <router-view></router-view>
+    </div>
+</body>
+</html>

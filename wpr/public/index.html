@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Document</title>
+        <style>
+            /* 6. element selector */
+            form {
+                border: 2px solid hotpink;
+            }
+
+            /* 7. id selector - 1 element only */
+            #labelPassword {
+                color: red;
+            }
+
+            /* 8. class selector - group elements */
+            .password {
+                background: pink;   
+            }
+        </style>
+    </head>
+    <body>
+        <h1>Hello NA</h1>
+
+        <form action="/login" method="post" id="formLogin">
+            <div>
+                <label for="username">Username</label>
+                <input type="text" name="username" id="username">
+            </div>
+            <div>
+                <label class="password" id="labelPassword" for="password">password</label>
+                <input type="password" name="password" id="password">
+            </div>
+            <div>
+                <label class="password" for="confirmPassword">confirm password</label>
+                <input type="password" name="confirmPassword" id="confirmPassword">
+            </div>
+
+            <button type="submit">Login</button>
+        </form>
+
+        <script>
+            // DOM tree
+            // 9. get 1 element - null if not exist
+            const button = document.querySelector('button'); 
+
+            // 10. add event listener
+            button.addEventListener('click', (event) => {
+               alert('CLICKED'); 
+                // selected button
+                event.currentTarget.textContent = "Clicked";
+            });
+
+            // get form element
+            const formLogin = document.querySelector('#formLogin');
+            // listen event: submit
+            formLogin.addEventListener('submit', async (event) => {
+                // 11. prevent redirect
+                event.preventDefault();
+
+                // == get data
+                // get input username element
+                const inputUsername = document.querySelector('#username');
+                // 15. get user input
+                const username = inputUsername.value;
+
+                // get input password element
+                const inputpassword = document.querySelector('#password');
+                // get user input
+                const password = inputpassword.value;
+                
+                const data = {
+                    username,
+                    password
+                };
+
+                // 12. fetch data
+                const response = await fetch('/login', {
+                    method: 'POST',
+                    // hey server, I sending you json data (not url encoded)
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    // 13. convert data js object -> string
+                    body: JSON.stringify(data),
+                });
+
+                // 14. convert response json -> js object
+                const result = await response.json();
+
+                alert(result.message);
+            });
+        </script>
+    </body>
+</html>

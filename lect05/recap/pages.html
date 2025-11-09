@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <script src="../../framework/js/vue.global.js" defer></script>
+    <script src="https://unpkg.com/vue-router@4.0.15/dist/vue-router.global.js" defer></script>
+    <script src="./pages.js" defer></script>
+</head>
+<body>
+    <div id="app">
+        <nav>
+            <router-link to="/">Home</router-link> | 
+            <router-link to="/about">About</router-link> | 
+            <router-link to="/contact">Contact</router-link>
+        </nav>
+
+        <router-view></router-view>
+
+        <!-- <a  @click="page='home'">Home</a> | 
+        <a  @click="page='about'">About</a> | 
+        <a  @click="page='contact'">Contact</a>
+
+
+        <div v-if="page=='home'">
+            <h1>Home page</h1>
+        </div>
+
+        <div v-if="page=='about'">
+            <h1>About page</h1>
+        </div>
+
+        <div v-if="page=='contact'">
+            <h1>Contact page</h1>
+        </div> -->
+    </div>
+</body>
+</html>
